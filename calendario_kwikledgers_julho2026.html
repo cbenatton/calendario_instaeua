@@ -1,0 +1,797 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Editorial Calendar — @kwikledgers · July 2026</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap');
+:root{--blue:#1F3FD0;--orange:#FF4E1C;--green:#1D9E75;--teal-light:#E1F5EE;--teal-text:#0F6E56;--blue-light:#E6F1FB;--blue-text:#185FA5;--amber-light:#FAEEDA;--amber-text:#854F0B;--red-light:#FCEBEB;--red-text:#A32D2D;--purple-light:#EEEDFE;--purple-text:#534AB7;--gray-50:#F8F8F7;--gray-100:#F1F0EC;--gray-200:#E2E1DB;--gray-400:#999890;--gray-600:#5F5E5A;--gray-900:#1A1A18;--border:rgba(0,0,0,0.1);--radius-md:10px;--radius-lg:14px;}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Inter',system-ui,sans-serif;background:var(--gray-50);color:var(--gray-900);font-size:14px;line-height:1.6;}
+.topbar{background:white;border-bottom:1px solid var(--border);padding:0 2rem;display:flex;align-items:center;justify-content:space-between;height:56px;position:sticky;top:0;z-index:100;}
+.topbar-brand{font-size:15px;font-weight:600;color:var(--blue);}
+.topbar-sub{font-size:12px;color:var(--gray-400);margin-top:1px;}
+.topbar-nav{display:flex;gap:5px;}
+.nav-btn{font-size:11px;padding:4px 10px;border-radius:20px;border:1px solid var(--border);background:transparent;color:var(--gray-600);cursor:pointer;font-family:inherit;text-decoration:none;display:inline-block;}
+.nav-btn:hover{background:var(--gray-100);}
+.nav-btn.active{background:var(--blue);color:white;border-color:var(--blue);}
+.container{max-width:960px;margin:0 auto;padding:2rem 1.5rem 4rem;}
+.page-title{font-size:26px;font-weight:600;color:var(--gray-900);margin-bottom:4px;}
+.page-sub{font-size:14px;color:var(--gray-400);margin-bottom:2rem;}
+.stats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin-bottom:2rem;}
+.stat-card{background:white;border:1px solid var(--border);border-radius:var(--radius-md);padding:1rem;}
+.stat-label{font-size:11px;color:var(--gray-400);margin-bottom:4px;}
+.stat-value{font-size:24px;font-weight:600;color:var(--gray-900);}
+.stat-sub{font-size:11px;color:var(--gray-400);margin-top:2px;}
+.badge{display:inline-block;font-size:10px;font-weight:500;padding:2px 8px;border-radius:20px;white-space:nowrap;}
+.badge-reel{background:var(--teal-light);color:var(--teal-text);}
+.badge-carr{background:var(--blue-light);color:var(--blue-text);}
+.badge-img{background:var(--amber-light);color:var(--amber-text);}
+.badge-top{background:var(--red-light);color:var(--red-text);}
+.badge-obj-a{background:var(--teal-light);color:var(--teal-text);}
+.badge-obj-c{background:var(--amber-light);color:var(--amber-text);}
+.badge-obj-s{background:var(--blue-light);color:var(--blue-text);}
+.badge-obj-p{background:var(--purple-light);color:var(--purple-text);}
+.badge-rec{background:#FCEBEB;color:#A32D2D;}
+.alert{border-left:3px solid;border-radius:0;padding:.7rem 1rem;margin:.75rem 0;font-size:13px;}
+.alert-danger{background:#FCEBEB;border-color:#E24B4A;color:var(--gray-900);}
+.alert-success{background:var(--teal-light);border-color:var(--green);color:var(--gray-900);}
+.alert-info{background:var(--blue-light);border-color:#378ADD;color:var(--gray-900);}
+.alert-warn{background:var(--amber-light);border-color:#EF9F27;color:var(--gray-900);}
+.week-section{margin-bottom:2rem;}
+.week-title{font-size:11px;font-weight:600;color:var(--gray-400);text-transform:uppercase;letter-spacing:.07em;margin-bottom:.75rem;display:flex;align-items:center;gap:10px;}
+.week-title::after{content:'';flex:1;height:1px;background:var(--gray-200);}
+.week-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;}
+.day-header{font-size:11px;font-weight:500;color:var(--gray-400);text-align:center;padding:4px 0;}
+.cal-cell{background:white;border:1px solid var(--border);border-radius:var(--radius-md);padding:10px;min-height:108px;display:flex;flex-direction:column;gap:4px;cursor:pointer;transition:border-color .15s;}
+.cal-cell:hover{border-color:var(--blue);}
+.cal-cell.hi{border-color:var(--orange);}
+.cal-cell.rec{border:2px solid #E24B4A;}
+.cal-cell.empty{background:var(--gray-100);border-color:transparent;cursor:default;}
+.cal-cell.empty:hover{border-color:transparent;}
+.cell-date{font-size:10px;color:var(--gray-400);}
+.cell-title{font-size:11px;font-weight:500;color:var(--gray-900);line-height:1.4;flex:1;}
+.cell-obj{font-size:10px;color:var(--gray-400);margin-top:auto;}
+.divider{border:none;border-top:1px solid var(--gray-200);margin:2rem 0;}
+.section-title-text{font-size:18px;font-weight:600;color:var(--gray-900);margin-bottom:1.25rem;}
+.post-block{background:white;border:1px solid var(--border);border-radius:var(--radius-lg);overflow:hidden;margin-bottom:1.5rem;}
+.post-block-header{padding:1rem 1.25rem;border-bottom:1px solid var(--border);display:flex;align-items:flex-start;flex-wrap:wrap;gap:8px;}
+.post-block-title{font-size:15px;font-weight:600;color:var(--gray-900);margin-bottom:4px;}
+.post-block-meta{font-size:12px;color:var(--gray-400);}
+.post-block-body{padding:1.25rem;}
+.inner-section{margin-bottom:1.25rem;}
+.inner-section:last-child{margin-bottom:0;}
+.inner-label{font-size:10px;font-weight:600;color:var(--gray-400);text-transform:uppercase;letter-spacing:.07em;margin-bottom:.6rem;}
+.reel-row{display:grid;grid-template-columns:80px 1fr;gap:12px;padding:10px 0;border-bottom:1px solid var(--gray-100);align-items:start;}
+.reel-row:last-child{border-bottom:none;}
+.reel-time{font-size:11px;font-weight:500;color:var(--gray-400);line-height:1.4;}
+.reel-screen{font-size:12px;font-weight:600;color:var(--blue);margin-bottom:3px;}
+.reel-talk{font-size:12px;color:var(--gray-600);font-style:italic;line-height:1.6;}
+.slide-row{display:grid;grid-template-columns:30px 1fr;gap:10px;padding:9px 0;border-bottom:1px solid var(--gray-100);align-items:start;}
+.slide-row:last-child{border-bottom:none;}
+.slide-num{width:26px;height:26px;border-radius:50%;background:var(--gray-100);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:600;color:var(--gray-600);flex-shrink:0;}
+.slide-art{font-size:12px;font-weight:500;color:var(--gray-900);margin-bottom:3px;}
+.slide-copy{font-size:12px;color:var(--gray-600);line-height:1.6;}
+.legenda-box{background:var(--gray-50);border:1px solid var(--gray-200);border-radius:var(--radius-md);padding:1rem 1.1rem;font-size:13px;color:var(--gray-900);line-height:1.9;white-space:pre-wrap;}
+.arte-box{background:var(--blue-light);border-radius:var(--radius-md);padding:.9rem 1rem;font-size:13px;color:var(--gray-900);line-height:1.7;}
+.tips-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:10px;margin-top:1rem;}
+.tip-card{background:white;border:1px solid var(--border);border-radius:var(--radius-md);padding:.9rem;}
+.tip-title{font-size:13px;font-weight:600;color:var(--gray-900);margin-bottom:5px;}
+.tip-body{font-size:12px;color:var(--gray-600);line-height:1.7;}
+.rec-box{background:#FCEBEB;border:1px solid #E24B4A;border-radius:var(--radius-lg);padding:1.25rem;margin-bottom:1.5rem;}
+.rec-title{font-size:15px;font-weight:600;color:#A32D2D;margin-bottom:.75rem;}
+.rec-item{display:flex;gap:10px;padding:7px 0;border-bottom:1px solid rgba(163,45,45,.15);font-size:13px;color:var(--gray-900);}
+.rec-item:last-child{border-bottom:none;}
+.rec-num{width:22px;height:22px;border-radius:50%;background:#A32D2D;color:white;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:600;flex-shrink:0;margin-top:2px;}
+@media(max-width:640px){.week-grid{grid-template-columns:1fr 1fr;}.topbar-nav{display:none;}.reel-row{grid-template-columns:1fr;}}
+</style>
+</head>
+<body>
+<div class="topbar">
+  <div><div class="topbar-brand">@kwikledgers</div><div class="topbar-sub">Editorial calendar · July 2026 · Recovery plan</div></div>
+  <nav class="topbar-nav">
+    <a class="nav-btn" href="#calendario">Calendar</a>
+    <a class="nav-btn" href="#recovery">Recovery</a>
+    <a class="nav-btn" href="#semana1">Wk 1</a>
+    <a class="nav-btn" href="#semana2">Wk 2</a>
+    <a class="nav-btn" href="#semana3">Wk 3</a>
+    <a class="nav-btn" href="#semana4">Wk 4</a>
+    <a class="nav-btn" href="#semana5">Wk 5</a>
+    <a class="nav-btn" href="#strategy">Strategy</a>
+  </nav>
+</div>
+<div class="container">
+<div class="page-title">Editorial calendar — July 2026</div>
+<div class="page-sub">@kwikledgers · Accounting &amp; tax USA · 20 posts · Recovery plan + full copies</div>
+<div class="stats-grid">
+  <div class="stat-card"><div class="stat-label">Total posts</div><div class="stat-value">20</div><div class="stat-sub">vs 5 in June</div></div>
+  <div class="stat-card"><div class="stat-label">Reels</div><div class="stat-value">7</div><div class="stat-sub">2 per week</div></div>
+  <div class="stat-card"><div class="stat-label">Carousels</div><div class="stat-value">10</div><div class="stat-sub">niche + fiscal</div></div>
+  <div class="stat-card"><div class="stat-label">Images</div><div class="stat-value">3</div><div class="stat-sub">social proof</div></div>
+  <div class="stat-card"><div class="stat-label">Weekly freq.</div><div class="stat-value">4–5</div><div class="stat-sub">minimum target</div></div>
+  <div class="stat-card"><div class="stat-label">Priority posts</div><div class="stat-value">6</div><div class="stat-sub">high impact</div></div>
+</div>
+<div class="alert alert-danger"><strong>Recovery mode:</strong> The account has been in algorithmic hibernation since April 8 with average daily reach of 3 accounts. Daily posting for 14 consecutive days + Reels from day 1 is required before any other strategy will work.</div>
+
+<div id="recovery">
+<div class="rec-box">
+  <div class="rec-title">14-day recovery protocol — starts June 30</div>
+  <div class="rec-item"><div class="rec-num">1</div><div><strong>Post every single day</strong> for 14 consecutive days (Jun 30 – Jul 13). No gaps. Consistent activity is the only way to recover algorithmic distribution.</div></div>
+  <div class="rec-item"><div class="rec-num">2</div><div><strong>Reels from day 1.</strong> Reels are the only format that reaches beyond the follower base. With 62.8% of followers from Latvia (inactive), Reels are essential to reach real audiences.</div></div>
+  <div class="rec-item"><div class="rec-num">3</div><div><strong>Stories with polls every day</strong> for 2 weeks. "Do you have a bookkeeper?" / "Are you paying quarterly taxes?" — low effort, strong engagement signal.</div></div>
+  <div class="rec-item"><div class="rec-num">4</div><div><strong>Engage back within 1 hour</strong> of posting. Reply to every comment and DM. Engagement velocity in the first 60 minutes is the strongest signal the algorithm measures.</div></div>
+  <div class="rec-item"><div class="rec-num">5</div><div><strong>No promotional CTAs in week 1.</strong> Pure value content only — deductions, IRS tips, guides. Build trust before converting.</div></div>
+</div>
+</div>
+
+<div id="calendario">
+<div class="week-section">
+  <div class="week-title">Week 1 — Jun 30 to Jul 4 · Recovery starts</div>
+  <div class="week-grid"><div class="day-header">Mon 30/jun</div><div class="day-header">Tue 01/jul</div><div class="day-header">Wed 02/jul</div><div class="day-header">Thu 03/jul</div><div class="day-header">Fri 04/jul</div></div>
+  <div class="week-grid" style="margin-top:5px;">
+    <div class="cal-cell rec" onclick="document.getElementById('semana1').scrollIntoView({behavior:'smooth'})"><div class="cell-date">30/jun</div><div><span class="badge badge-reel">Reel</span> <span class="badge badge-top">top</span></div><div class="cell-title">5 tax deductions most Florida small business owners miss</div><div class="cell-obj">reach · saves · virality</div></div>
+    <div class="cal-cell" onclick="document.getElementById('post-s1-2').scrollIntoView({behavior:'smooth'})"><div class="cell-date">01/jul</div><div><span class="badge badge-carr">Carousel</span></div><div class="cell-title">3 mistakes that trigger an IRS audit</div><div class="cell-obj">fear · shares · IRS</div></div>
+    <div class="cal-cell" onclick="document.getElementById('post-s1-3').scrollIntoView({behavior:'smooth'})"><div class="cell-date">02/jul</div><div><span class="badge badge-carr">Carousel</span></div><div class="cell-title">Quarterly estimated taxes — 2026 complete guide</div><div class="cell-obj">utility · saves</div></div>
+    <div class="cal-cell" onclick="document.getElementById('post-s1-4').scrollIntoView({behavior:'smooth'})"><div class="cell-date">03/jul</div><div><span class="badge badge-reel">Reel</span></div><div class="cell-title">Are you paying yourself correctly from your LLC?</div><div class="cell-obj">reach · IRS risk</div></div>
+    <div class="cal-cell hi" onclick="document.getElementById('post-s1-5').scrollIntoView({behavior:'smooth'})"><div class="cell-date">04/jul</div><div><span class="badge badge-img">Image</span> <span class="badge badge-top">top</span></div><div class="cell-title">Independence Day — financial independence too</div><div class="cell-obj">seasonal · engagement</div></div>
+  </div>
+</div>
+<div class="week-section">
+  <div class="week-title">Week 2 — Jul 7 to 11 · Niche series starts</div>
+  <div class="week-grid"><div class="day-header">Mon 07</div><div class="day-header">Tue 08</div><div class="day-header">Wed 09</div><div class="day-header">Thu 10</div><div class="day-header">Fri 11</div></div>
+  <div class="week-grid" style="margin-top:5px;">
+    <div class="cal-cell rec" onclick="document.getElementById('semana2').scrollIntoView({behavior:'smooth'})"><div class="cell-date">07/jul</div><div><span class="badge badge-carr">Carousel</span> <span class="badge badge-top">top</span></div><div class="cell-title">Accounting for restaurant owners — 6 things most get wrong</div><div class="cell-obj">niche · saves · shares</div></div>
+    <div class="cal-cell" onclick="document.getElementById('post-s2-2').scrollIntoView({behavior:'smooth'})"><div class="cell-date">08/jul</div><div><span class="badge badge-reel">Reel</span></div><div class="cell-title">LLC vs S-Corp — which saves more in taxes?</div><div class="cell-obj">reach · decision</div></div>
+    <div class="cal-cell empty"></div>
+    <div class="cal-cell hi" onclick="document.getElementById('post-s2-4').scrollIntoView({behavior:'smooth'})"><div class="cell-date">10/jul</div><div><span class="badge badge-carr">Carousel</span> <span class="badge badge-top">top</span></div><div class="cell-title">Case: we saved a Florida contractor $11,400 in taxes</div><div class="cell-obj">social proof · conversion</div></div>
+    <div class="cal-cell" onclick="document.getElementById('post-s2-5').scrollIntoView({behavior:'smooth'})"><div class="cell-date">11/jul</div><div><span class="badge badge-carr">Carousel</span></div><div class="cell-title">The real cost of bad bookkeeping — 5 ways it hurts you</div><div class="cell-obj">pain · urgency</div></div>
+  </div>
+</div>
+<div class="week-section">
+  <div class="week-title">Week 3 — Jul 14 to 18</div>
+  <div class="week-grid"><div class="day-header">Mon 14</div><div class="day-header">Tue 15</div><div class="day-header">Wed 16</div><div class="day-header">Thu 17</div><div class="day-header">Fri 18</div></div>
+  <div class="week-grid" style="margin-top:5px;">
+    <div class="cal-cell rec" onclick="document.getElementById('semana3').scrollIntoView({behavior:'smooth'})"><div class="cell-date">14/jul</div><div><span class="badge badge-carr">Carousel</span> <span class="badge badge-top">top</span></div><div class="cell-title">Accounting for e-commerce — Amazon and Shopify sellers</div><div class="cell-obj">niche · saves</div></div>
+    <div class="cal-cell" onclick="document.getElementById('post-s3-2').scrollIntoView({behavior:'smooth'})"><div class="cell-date">15/jul</div><div><span class="badge badge-reel">Reel</span></div><div class="cell-title">What happens if you miss a quarterly tax payment?</div><div class="cell-obj">IRS · fear · reach</div></div>
+    <div class="cal-cell empty"></div>
+    <div class="cal-cell" onclick="document.getElementById('post-s3-4').scrollIntoView({behavior:'smooth'})"><div class="cell-date">17/jul</div><div><span class="badge badge-carr">Carousel</span></div><div class="cell-title">KwikLedgers dashboard — see your numbers in real time</div><div class="cell-obj">product · trust</div></div>
+    <div class="cal-cell" onclick="document.getElementById('post-s3-5').scrollIntoView({behavior:'smooth'})"><div class="cell-date">18/jul</div><div><span class="badge badge-img">Image</span></div><div class="cell-title">Behind the scenes — the KwikLedgers team</div><div class="cell-obj">humanization · trust</div></div>
+  </div>
+</div>
+<div class="week-section">
+  <div class="week-title">Week 4 — Jul 21 to 25</div>
+  <div class="week-grid"><div class="day-header">Mon 21</div><div class="day-header">Tue 22</div><div class="day-header">Wed 23</div><div class="day-header">Thu 24</div><div class="day-header">Fri 25</div></div>
+  <div class="week-grid" style="margin-top:5px;">
+    <div class="cal-cell rec" onclick="document.getElementById('semana4').scrollIntoView({behavior:'smooth'})"><div class="cell-date">21/jul</div><div><span class="badge badge-carr">Carousel</span> <span class="badge badge-top">top</span></div><div class="cell-title">Accounting for independent contractors — 1099 vs W-2</div><div class="cell-obj">niche · saves</div></div>
+    <div class="cal-cell" onclick="document.getElementById('post-s4-2').scrollIntoView({behavior:'smooth'})"><div class="cell-date">22/jul</div><div><span class="badge badge-reel">Reel</span></div><div class="cell-title">The question your accountant should ask every quarter</div><div class="cell-obj">reach · pain</div></div>
+    <div class="cal-cell empty"></div>
+    <div class="cal-cell hi" onclick="document.getElementById('post-s4-4').scrollIntoView({behavior:'smooth'})"><div class="cell-date">24/jul</div><div><span class="badge badge-carr">Carousel</span> <span class="badge badge-top">top</span></div><div class="cell-title">Case: Florida e-commerce stopped losing $8K/year in missed deductions</div><div class="cell-obj">social proof · conversion</div></div>
+    <div class="cal-cell" onclick="document.getElementById('post-s4-5').scrollIntoView({behavior:'smooth'})"><div class="cell-date">25/jul</div><div><span class="badge badge-carr">Carousel</span></div><div class="cell-title">Year-end prep starts now — 5 things to do in Q3</div><div class="cell-obj">urgency · saves</div></div>
+  </div>
+</div>
+<div class="week-section">
+  <div class="week-title">Week 5 — Jul 28 to 30</div>
+  <div class="week-grid"><div class="day-header">Mon 28</div><div class="day-header">Tue 29</div><div class="day-header">Wed 30</div><div class="day-header">Thu 31</div><div class="day-header">Fri —</div></div>
+  <div class="week-grid" style="margin-top:5px;">
+    <div class="cal-cell" onclick="document.getElementById('semana5').scrollIntoView({behavior:'smooth'})"><div class="cell-date">28/jul</div><div><span class="badge badge-carr">Carousel</span></div><div class="cell-title">5 questions we got asked most in July</div><div class="cell-obj">community · engagement</div></div>
+    <div class="cal-cell" onclick="document.getElementById('post-s5-2').scrollIntoView({behavior:'smooth'})"><div class="cell-date">29/jul</div><div><span class="badge badge-reel">Reel</span></div><div class="cell-title">September 15 is coming — Q3 estimated taxes</div><div class="cell-obj">IRS · deadline</div></div>
+    <div class="cal-cell hi" onclick="document.getElementById('post-s5-3').scrollIntoView({behavior:'smooth'})"><div class="cell-date">30/jul</div><div><span class="badge badge-img">Image</span> <span class="badge badge-top">top</span></div><div class="cell-title">Clean books. Lower taxes. More time to grow.</div><div class="cell-obj">conversion · CTA</div></div>
+    <div class="cal-cell empty"></div><div class="cal-cell empty"></div>
+  </div>
+</div>
+</div>
+<div class="divider"></div>
+<div id="semana1"><div class="section-title-text">Week 1 — Jun 30 to Jul 4</div>
+
+<div class="post-block" id="post-s1-1">
+<div class="post-block-header"><div><div style="display:flex;gap:6px;margin-bottom:6px;flex-wrap:wrap;"><span class="badge badge-reel">Reel</span><span class="badge badge-top">Top priority</span><span class="badge badge-rec">Recovery day 1</span><span class="badge badge-obj-a">reach · saves</span></div><div class="post-block-title">5 tax deductions most Florida small business owners miss</div><div class="post-block-meta">Jun 30 (Mon) · post 11am–12pm · 40–50s</div></div></div>
+<div class="post-block-body">
+<div class="inner-section"><div class="inner-label">Script — screen text + presenter voiceover</div>
+<div class="reel-row"><div class="reel-time">0–3s Hook</div><div><div class="reel-screen">SCREEN: "5 tax deductions most Florida business owners never claim"</div><div class="reel-talk">VO: "If you own a small business in Florida and you're not claiming these five deductions, you're leaving real money on the table every single year."</div></div></div>
+<div class="reel-row"><div class="reel-time">3–13s #1</div><div><div class="reel-screen">SCREEN: "#1 — Home office deduction"</div><div class="reel-talk">VO: "If you work from home — even part of the time — you can deduct a percentage of your rent or mortgage, utilities, and internet. Most business owners skip this because they think they don't qualify. They do."</div></div></div>
+<div class="reel-row"><div class="reel-time">13–22s #2</div><div><div class="reel-screen">SCREEN: "#2 — Vehicle mileage"</div><div class="reel-talk">VO: "Every mile you drive for business is deductible. In 2026, the IRS rate is 70 cents per mile. If you drive 10,000 business miles a year, that's a $7,000 deduction — gone if you don't track it."</div></div></div>
+<div class="reel-row"><div class="reel-time">22–31s #3</div><div><div class="reel-screen">SCREEN: "#3 — Health insurance premiums"</div><div class="reel-talk">VO: "Self-employed? You can deduct 100% of your health insurance premiums — for you, your spouse, and your dependents. This one alone saves thousands."</div></div></div>
+<div class="reel-row"><div class="reel-time">31–39s #4–5</div><div><div class="reel-screen">SCREEN: "#4 — Retirement contributions · #5 — Software and subscriptions"</div><div class="reel-talk">VO: "Contributing to a SEP-IRA or Solo 401k reduces your taxable income dollar for dollar. And every software tool you use for business — accounting, project management, design — is fully deductible."</div></div></div>
+<div class="reel-row"><div class="reel-time">39–48s CTA</div><div><div class="reel-screen">SCREEN: "Are you claiming all of these?"</div><div class="reel-talk">VO: "If you're not sure, that's exactly what we do at KwikLedgers. Link in bio — free consultation."</div></div></div>
+</div>
+<div class="inner-section"><div class="inner-label">Caption</div>
+<div class="legenda-box">Quick reality check before you scroll past this:
+
+Most small business owners in Florida are overpaying taxes — not because the rules are complicated, but because nobody showed them these five deductions exist.
+
+The one most people are surprised by: the home office deduction. You don't need a separate room. You don't need to work from home full-time. A dedicated corner of your living room qualifies — and it can cover a percentage of your rent, utilities, and internet every month.
+
+The one that disappears if you don't act: vehicle mileage. The IRS won't accept "I think I drove a lot for work." You need a log. Apps like MileIQ or Everlance do this automatically in the background — takes 30 seconds to set up.
+
+The one most self-employed people don't know exists: 100% health insurance premium deductibility. If you're paying for your own insurance, that full cost comes off your taxable income.
+
+Check your last tax return. If these aren't there, you have an opportunity — not just for this year, but for amended returns going back two years.
+
+📲 Link in bio — we'll tell you exactly what you've been leaving on the table.
+
+#SmallBusinessTax #FloridaBusiness #TaxDeductions #IRS #Bookkeeping #KwikLedgers</div>
+</div></div></div>
+
+<div class="post-block" id="post-s1-2">
+<div class="post-block-header"><div><div style="display:flex;gap:6px;margin-bottom:6px;flex-wrap:wrap;"><span class="badge badge-carr">Carousel</span><span class="badge badge-rec">Recovery day 2</span><span class="badge badge-obj-a">shares · IRS fear</span></div><div class="post-block-title">3 mistakes that trigger an IRS audit for small businesses</div><div class="post-block-meta">Jul 1 (Tue) · post 5pm–7pm · 7 slides</div></div></div>
+<div class="post-block-body">
+<div class="inner-section"><div class="inner-label">Copy per slide</div>
+<div class="slide-row"><div class="slide-num">1</div><div><div class="slide-art">DESIGN: Dark background, large white text.</div><div class="slide-copy">"3 mistakes that trigger an IRS audit for small businesses. Is your bookkeeping audit-proof?"</div></div></div>
+<div class="slide-row"><div class="slide-num">2</div><div><div class="slide-art">DESIGN: Mistake #1 — red accent, mixed accounts icon.</div><div class="slide-copy">Mistake #1: Mixing personal and business finances. Using the same bank account for personal and business expenses is one of the biggest red flags for the IRS. It suggests incomplete records — and invites scrutiny.</div></div></div>
+<div class="slide-row"><div class="slide-num">3</div><div><div class="slide-art">DESIGN: Mistake #2 — amber accent.</div><div class="slide-copy">Mistake #2: Not reporting all income. Every payment you receive — PayPal, Venmo, cash, Zelle — is taxable income. The IRS receives 1099 forms from platforms automatically. Unreported income is the #1 audit trigger.</div></div></div>
+<div class="slide-row"><div class="slide-num">4</div><div><div class="slide-art">DESIGN: Mistake #3 — amber accent.</div><div class="slide-copy">Mistake #3: Claiming deductions way above industry average. Deducting 90% of your car for "business use" or writing off personal meals flags your return. The IRS compares your deductions to your industry benchmark automatically.</div></div></div>
+<div class="slide-row"><div class="slide-num">5</div><div><div class="slide-art">DESIGN: "What an audit actually means" — clean list.</div><div class="slide-copy">An IRS audit isn't just stressful — it's expensive. Even when you're right, you'll spend hours gathering documentation, possibly hire a tax attorney, and face months of uncertainty. Prevention is always cheaper than defense.</div></div></div>
+<div class="slide-row"><div class="slide-num">6</div><div><div class="slide-art">DESIGN: Green checklist — "audit-proof your business".</div><div class="slide-copy">✓ Separate business and personal accounts completely ✓ Track and report every dollar of income ✓ Document every deduction with receipts ✓ Work with a bookkeeper who knows IRS standards</div></div></div>
+<div class="slide-row"><div class="slide-num">7</div><div><div class="slide-art">DESIGN: CTA slide — KwikLedgers logo + orange accent.</div><div class="slide-copy">"Is your bookkeeping audit-proof? Free review — link in bio."</div></div></div>
+</div>
+<div class="inner-section"><div class="inner-label">Caption</div>
+<div class="legenda-box">Here's something most accountants won't tell you upfront: the IRS doesn't audit randomly.
+
+They use automated algorithms that flag returns with patterns outside the norm for your industry and income bracket. Which means the three things in this carousel aren't rare edge cases — they're the exact patterns that show up most in small business audits.
+
+The one that surprises people the most is unreported income. A lot of business owners assume that cash payments or Venmo transactions "don't count." They do. Platforms issue 1099s automatically and the IRS cross-references them against your return before a human ever looks at it.
+
+If you've already been doing any of these, the good news is that amending prior returns is an option — and doing it proactively before the IRS contacts you is always better than responding to a notice.
+
+The bad news is that audit defense is expensive even when you're completely in the right. Attorney fees, time, documentation gathering, months of back-and-forth. Prevention costs a fraction of that.
+
+📲 Free bookkeeping review — link in bio. We'll tell you if anything in your current setup looks like a flag.
+
+#IRSAudit #SmallBusiness #Bookkeeping #TaxTips #FloridaBusiness #KwikLedgers</div>
+</div></div></div>
+
+<div class="post-block" id="post-s1-3">
+<div class="post-block-header"><div><div style="display:flex;gap:6px;margin-bottom:6px;flex-wrap:wrap;"><span class="badge badge-carr">Carousel</span><span class="badge badge-rec">Recovery day 3</span><span class="badge badge-obj-s">utility · saves</span></div><div class="post-block-title">Quarterly estimated taxes — the complete 2026 guide</div><div class="post-block-meta">Jul 2 (Wed) · post 5pm–7pm · 8 slides</div></div></div>
+<div class="post-block-body">
+<div class="inner-section"><div class="inner-label">Copy per slide</div>
+<div class="slide-row"><div class="slide-num">1</div><div><div class="slide-art">DESIGN: Dark bg, title — "The quarterly tax guide every self-employed person needs to save".</div><div class="slide-copy">Subtitle: "2026 deadlines, who pays, how to calculate, and what happens if you miss."</div></div></div>
+<div class="slide-row"><div class="slide-num">2</div><div><div class="slide-art">DESIGN: "Who needs to pay?" icon.</div><div class="slide-copy">You must pay quarterly estimated taxes if: you expect to owe at least $1,000 in federal taxes AND your employer doesn't withhold taxes (self-employed, freelancers, LLC owners, independent contractors).</div></div></div>
+<div class="slide-row"><div class="slide-num">3</div><div><div class="slide-art">DESIGN: Calendar visual — 4 highlighted dates.</div><div class="slide-copy">2026 Deadlines: Q1 → April 15 ✓ · Q2 → June 16 ✓ · Q3 → September 15 ⚠ · Q4 → January 15, 2027 ⚠</div></div></div>
+<div class="slide-row"><div class="slide-num">4</div><div><div class="slide-art">DESIGN: Simple formula — clean calculation layout.</div><div class="slide-copy">How to calculate: Estimate annual income → Subtract deductions → Calculate tax on net income → Divide by 4 → Pay each quarter. Easier method: pay 100% of last year's tax in 4 equal payments — safe harbor, no penalty guaranteed.</div></div></div>
+<div class="slide-row"><div class="slide-num">5</div><div><div class="slide-art">DESIGN: "What happens if you miss?" — red/alert tone.</div><div class="slide-copy">Missing a deadline triggers an underpayment penalty — currently 8% annually on the amount owed. It adds up fast. And it doesn't go away just because you file in April.</div></div></div>
+<div class="slide-row"><div class="slide-num">6</div><div><div class="slide-art">DESIGN: "How to pay" — step icons.</div><div class="slide-copy">Pay online at IRS Direct Pay (irs.gov) — free, instant confirmation. You can also mail a check with Form 1040-ES.</div></div></div>
+<div class="slide-row"><div class="slide-num">7</div><div><div class="slide-art">DESIGN: "Pro tip" — teal accent box.</div><div class="slide-copy">Set aside 25–30% of every payment you receive into a separate savings account. When the quarterly deadline comes, the money is already there. No stress, no scrambling.</div></div></div>
+<div class="slide-row"><div class="slide-num">8</div><div><div class="slide-art">DESIGN: CTA — KwikLedgers logo + orange.</div><div class="slide-copy">"We track your quarterly taxes so you never miss a deadline. Link in bio."</div></div></div>
+</div>
+<div class="inner-section"><div class="inner-label">Caption</div>
+<div class="legenda-box">The moment you became self-employed, the IRS stopped doing you any favors.
+
+When you were a W-2 employee, your employer handled withholding. Every paycheck, taxes went to the IRS automatically. You never had to think about it.
+
+Now it's your job. And the system doesn't send reminders — it just charges penalties when you miss.
+
+A few things the carousel doesn't cover:
+
+If your income is irregular (some months high, some low), you don't have to divide last year's tax into four equal chunks. You can use the annualized income method, which lets you base each quarterly payment on what you actually earned that quarter. Useful if your business is seasonal.
+
+If you overpay during the year, the excess comes back as a refund in April — or you can apply it to next year's Q1. A lot of business owners overpay deliberately to avoid the calculation stress.
+
+And if you're new to self-employment this year: the first deadline you might owe is September 15 (Q3). That's your first real checkpoint. Start setting aside money now.
+
+📲 We handle quarterly tax tracking and payments for our clients. Link in bio.
+
+#QuarterlyTaxes #EstimatedTax #IRS #SelfEmployed #SmallBusiness #KwikLedgers</div>
+</div></div></div>
+
+<div class="post-block" id="post-s1-4">
+<div class="post-block-header"><div><div style="display:flex;gap:6px;margin-bottom:6px;flex-wrap:wrap;"><span class="badge badge-reel">Reel</span><span class="badge badge-rec">Recovery day 4</span><span class="badge badge-obj-a">reach · IRS risk</span></div><div class="post-block-title">Are you paying yourself correctly from your LLC?</div><div class="post-block-meta">Jul 3 (Thu) · post 11am–12pm · 35–45s</div></div></div>
+<div class="post-block-body">
+<div class="inner-section"><div class="inner-label">Script</div>
+<div class="reel-row"><div class="reel-time">0–3s Hook</div><div><div class="reel-screen">SCREEN: "How you pay yourself from your LLC affects how much tax you pay"</div><div class="reel-talk">VO: "Most LLC owners are paying themselves the wrong way — and it's costing them thousands in unnecessary taxes."</div></div></div>
+<div class="reel-row"><div class="reel-time">3–16s LLC</div><div><div class="reel-screen">SCREEN: "Single-member LLC → Owner's draw"</div><div class="reel-talk">VO: "With a single-member LLC, you take an owner's draw — not a salary. You pay self-employment tax on all the profit, whether you draw it out or not. On $100K profit, that's $15,300 in SE tax."</div></div></div>
+<div class="reel-row"><div class="reel-time">16–30s S-Corp</div><div><div class="reel-screen">SCREEN: "LLC taxed as S-Corp → Salary + distributions"</div><div class="reel-talk">VO: "If your LLC elects S-Corp taxation, you pay yourself a reasonable salary and take the rest as distributions. Distributions aren't subject to SE tax. For profitable businesses, this can save $5,000 to $15,000 a year."</div></div></div>
+<div class="reel-row"><div class="reel-time">30–43s CTA</div><div><div class="reel-screen">SCREEN: "Are you set up to minimize SE tax?"</div><div class="reel-talk">VO: "This is one of the most impactful decisions for LLC owners. Link in bio — KwikLedgers helps you figure out the right structure for your situation."</div></div></div>
+</div>
+<div class="inner-section"><div class="inner-label">Caption</div>
+<div class="legenda-box">There's a version of this conversation I have with business owners all the time:
+
+"I've had my LLC for three years and I've just been taking money out when I need it. Is that okay?"
+
+Technically yes. But it's almost never optimal.
+
+The SE tax issue in the Reel is real, but there's a detail worth adding: the S-Corp election has a cost. You'll need to run payroll — which means payroll software, payroll tax deposits, and quarterly 941 filings. That's typically $50–$150/month in additional overhead.
+
+So the math only works in your favor when the SE tax savings exceed that cost. General rule: if your net profit is consistently above $50,000–$60,000/year, the election pays for itself. Below that, the added complexity usually isn't worth it.
+
+One more thing: the S-Corp election has a deadline. To be effective for the current tax year, you need to file Form 2553 within 75 days of your LLC formation, or by March 15 of the tax year you want it to apply. Miss it and you wait until next year.
+
+📲 We help business owners decide if S-Corp election makes sense for their numbers. Link in bio.
+
+#LLC #SCorp #TaxPlanning #SmallBusiness #SelfEmployed #KwikLedgers</div>
+</div></div></div>
+
+<div class="post-block" id="post-s1-5">
+<div class="post-block-header"><div><div style="display:flex;gap:6px;margin-bottom:6px;flex-wrap:wrap;"><span class="badge badge-img">Image</span><span class="badge badge-top">Top priority</span><span class="badge badge-obj-a">seasonal · engagement</span></div><div class="post-block-title">Independence Day — financial independence too</div><div class="post-block-meta">Jul 4 (Fri) · post 2pm–4pm · 1 image</div></div></div>
+<div class="post-block-body">
+<div class="inner-section"><div class="inner-label">Design — what goes in the image</div>
+<div class="arte-box">Dark blue background (#1F3FD0). Subtle American flag at low opacity in the background. Large centered white text: <strong>"July 4th."</strong> Smaller line below: <em>"Financial independence starts with knowing your numbers."</em> KwikLedgers logo bottom center in white.</div>
+</div>
+<div class="inner-section"><div class="inner-label">Caption</div>
+<div class="legenda-box">Happy Fourth of July. 🇺🇸
+
+Most of our clients started their businesses for a version of the same reason: they wanted to work for themselves. Set their own schedule. Build something that was theirs.
+
+What they didn't expect was how much of their time would go toward everything except the actual work — bookkeeping, chasing invoices, trying to figure out what they owe in taxes.
+
+That's the version of independence that's harder to talk about. The one where you're technically your own boss but still feel like you're working for the IRS, the spreadsheet, and the bank.
+
+It doesn't have to be that way.
+
+If you've been putting off getting your books in order — this is a good day to decide that Q3 is when that changes.
+
+📲 Link in bio — free consultation with KwikLedgers.
+
+#IndependenceDay #July4th #SmallBusiness #FloridaBusiness #Bookkeeping #KwikLedgers</div>
+</div></div></div>
+</div>
+<div class="divider"></div>
+
+<div id="semana2"><div class="section-title-text">Week 2 — Jul 7 to 11</div>
+
+<div class="post-block" id="post-s2-1">
+<div class="post-block-header"><div><div style="display:flex;gap:6px;margin-bottom:6px;flex-wrap:wrap;"><span class="badge badge-carr">Carousel</span><span class="badge badge-top">Top priority</span><span class="badge badge-obj-s">niche · saves · shares</span></div><div class="post-block-title">Accounting for restaurant owners — 6 things most get wrong</div><div class="post-block-meta">Jul 7 (Mon) · post 5pm–7pm · 8 slides</div></div></div>
+<div class="post-block-body">
+<div class="inner-section"><div class="inner-label">Copy per slide</div>
+<div class="slide-row"><div class="slide-num">1</div><div><div class="slide-art">DESIGN: Dark bg, restaurant icon, title in white.</div><div class="slide-copy">"If you own a restaurant in Florida, your accounting needs are completely different from any other business. Here are the 6 things most restaurant owners get wrong."</div></div></div>
+<div class="slide-row"><div class="slide-num">2</div><div><div class="slide-art">DESIGN: #1 — cash register + red flag icon.</div><div class="slide-copy">#1 — Not tracking tips correctly. Tips are taxable income — for your employees AND for payroll tax purposes. Unreported tips are one of the top IRS audit triggers in the restaurant industry.</div></div></div>
+<div class="slide-row"><div class="slide-num">3</div><div><div class="slide-art">DESIGN: #2 — food/ingredients icon.</div><div class="slide-copy">#2 — Missing food and beverage deductions. Every ingredient, supply, and disposable you buy is deductible. Many owners miss cleaning supplies, uniforms, and staff meals.</div></div></div>
+<div class="slide-row"><div class="slide-num">4</div><div><div class="slide-art">DESIGN: #3 — payroll/calendar icon.</div><div class="slide-copy">#3 — Payroll tax errors. Restaurants have high turnover and variable hours. Missing payroll tax deposits or miscalculating overtime leads to IRS penalties that compound quickly.</div></div></div>
+<div class="slide-row"><div class="slide-num">5</div><div><div class="slide-art">DESIGN: #4 — cash flow chart.</div><div class="slide-copy">#4 — Poor cash flow visibility. Restaurants operate on thin margins. Without weekly P&L tracking, owners don't see problems until they're already in crisis. Monthly reporting isn't enough.</div></div></div>
+<div class="slide-row"><div class="slide-num">6</div><div><div class="slide-art">DESIGN: #5 and #6 combined.</div><div class="slide-copy">#5 — Not separating event/catering revenue — different streams need separate tracking. #6 — Missing the FICA tip credit. Restaurants can claim a federal tax credit on tips paid above minimum wage. Most owners don't know this exists.</div></div></div>
+<div class="slide-row"><div class="slide-num">7</div><div><div class="slide-art">DESIGN: FICA tip credit — highlighted in blue, dollar amount prominent.</div><div class="slide-copy">The FICA tip credit (Form 8846): restaurants claim 7.65% credit on tips paid above minimum wage. On $200,000 in annual tips, that's $15,300 back. Most restaurant owners leave this on the table every year.</div></div></div>
+<div class="slide-row"><div class="slide-num">8</div><div><div class="slide-art">DESIGN: CTA — KwikLedgers logo + orange.</div><div class="slide-copy">"We specialize in restaurant accounting. Link in bio — free consultation."</div></div></div>
+</div>
+<div class="inner-section"><div class="inner-label">Caption</div>
+<div class="legenda-box">I want to spend a second on #6 from the carousel because it's genuinely the most expensive mistake on the list — and almost no one knows it exists.
+
+The FICA tip credit (Form 8846) was created specifically for restaurant owners. Here's how it works: when your employees earn tips, you as the employer still pay your share of FICA taxes on those tips. The credit lets you recover 7.65% of every dollar in tips paid above federal minimum wage.
+
+On $200,000 in annual tips, that's $15,300 in federal tax credit. Not a deduction — a credit. Dollar for dollar off your tax bill.
+
+It gets better: if the credit exceeds your tax liability for the year, the unused portion can be carried back one year or forward up to 20 years.
+
+The only reason most restaurant owners miss this is that it requires someone to be actively looking for it. A basic bookkeeper doing data entry won't flag it. Tax software won't prompt you to claim it unless the person filing knows to ask.
+
+If you've been running a restaurant for more than a year without claiming this credit, there's a real possibility of amended returns here.
+
+📲 We work with restaurant owners specifically. Link in bio.
+
+#RestaurantOwner #RestaurantBusiness #TaxTips #FloridaBusiness #KwikLedgers</div>
+</div></div></div>
+
+<div class="post-block" id="post-s2-2">
+<div class="post-block-header"><div><div style="display:flex;gap:6px;margin-bottom:6px;flex-wrap:wrap;"><span class="badge badge-reel">Reel</span><span class="badge badge-obj-a">reach · decision</span></div><div class="post-block-title">LLC vs S-Corp — which one actually saves you more in taxes?</div><div class="post-block-meta">Jul 8 (Tue) · post 11am–12pm · 40–50s</div></div></div>
+<div class="post-block-body">
+<div class="inner-section"><div class="inner-label">Script</div>
+<div class="reel-row"><div class="reel-time">0–3s Hook</div><div><div class="reel-screen">SCREEN: "LLC vs S-Corp — which one saves more in taxes?"</div><div class="reel-talk">VO: "This is one of the most common questions we get — and the answer depends entirely on how much your business makes."</div></div></div>
+<div class="reel-row"><div class="reel-time">3–16s LLC</div><div><div class="reel-screen">SCREEN: "LLC — simple, flexible, but..."</div><div class="reel-talk">VO: "As a single-member LLC, you pay self-employment tax — 15.3% — on ALL your net profit. If your business makes $100,000, that's $15,300 in SE tax alone, before income tax."</div></div></div>
+<div class="reel-row"><div class="reel-time">16–32s S-Corp</div><div><div class="reel-screen">SCREEN: "S-Corp election — same LLC, different tax treatment"</div><div class="reel-talk">VO: "Your LLC can elect to be taxed as an S-Corp. You pay yourself a reasonable salary — say $60,000 — and take the rest as a distribution. You only pay SE tax on the salary, not the distribution. On $100,000 profit, that could save you $6,000 or more."</div></div></div>
+<div class="reel-row"><div class="reel-time">32–45s When</div><div><div class="reel-screen">SCREEN: "S-Corp makes sense when profit exceeds ~$50,000/year"</div><div class="reel-talk">VO: "Below that, the cost of payroll often isn't worth it. Above it, the savings usually are. Link in bio — KwikLedgers will run the numbers for your situation."</div></div></div>
+</div>
+<div class="inner-section"><div class="inner-label">Caption</div>
+<div class="legenda-box">The most common question I get after people watch something like this: "so should I just do the S-Corp thing?"
+
+Honest answer: maybe. But there's a step people skip.
+
+Before the structure question, there's a simpler one: are you maximizing deductions inside your current LLC? Because a lot of business owners are overpaying SE tax and also missing $10,000+ in deductions they could claim right now, without changing anything about their structure.
+
+The structure optimization is a second-layer conversation. And it's one worth having — but only once the first layer is clean.
+
+That said, if you're consistently netting above $60K and you haven't had this conversation with your accountant, that's a gap. The SE tax savings compound every year you delay.
+
+One detail the Reel couldn't fit: "reasonable salary" isn't a number you pick freely. The IRS has guidance on what's reasonable for your role and industry. Too low and you risk reclassification — which triggers back taxes, interest, and penalties. Getting this number right matters.
+
+📲 We run this analysis for our clients as part of onboarding. Link in bio.
+
+#LLC #SCorp #TaxStrategy #SmallBusiness #BusinessOwner #KwikLedgers</div>
+</div></div></div>
+
+<div class="post-block" id="post-s2-4">
+<div class="post-block-header"><div><div style="display:flex;gap:6px;margin-bottom:6px;flex-wrap:wrap;"><span class="badge badge-carr">Carousel</span><span class="badge badge-top">Top priority</span><span class="badge badge-obj-c">social proof · conversion</span></div><div class="post-block-title">Case: we saved a Florida contractor $11,400 in taxes last year</div><div class="post-block-meta">Jul 10 (Thu) · post 5pm–7pm · 8 slides · fictional realistic profile</div></div></div>
+<div class="post-block-body">
+<div class="inner-section"><div class="alert alert-info">Fictional profile: Marcus T., 44, independent electrical contractor, Tampa FL. Replace with real client when available.</div>
+<div class="inner-label">Copy per slide</div>
+<div class="slide-row"><div class="slide-num">1</div><div><div class="slide-art">DESIGN: Impact number in green, dark bg.</div><div class="slide-copy">"We saved a Florida contractor $11,400 in taxes last year. Here's exactly how."</div></div></div>
+<div class="slide-row"><div class="slide-num">2</div><div><div class="slide-art">DESIGN: Client profile — icon, clean layout.</div><div class="slide-copy">Marcus runs an independent electrical contracting business in Tampa. 12 years in business, filing his own taxes with TurboTax. Revenue: $185,000/year. What he was paying in taxes: way too much.</div></div></div>
+<div class="slide-row"><div class="slide-num">3</div><div><div class="slide-art">DESIGN: "The problem" — amber alert tone.</div><div class="slide-copy">Marcus was filing as a single-member LLC paying full SE tax on all profits. He wasn't tracking vehicle mileage. He wasn't deducting tools and equipment correctly. And he had never heard of the Section 179 deduction.</div></div></div>
+<div class="slide-row"><div class="slide-num">4</div><div><div class="slide-art">DESIGN: "What we found" — discovery visual.</div><div class="slide-copy">KwikLedgers review: $4,200/year in missed vehicle mileage deductions. $3,100 in tools and equipment not properly expensed. S-Corp election would save $4,100 annually in SE tax.</div></div></div>
+<div class="slide-row"><div class="slide-num">5</div><div><div class="slide-art">DESIGN: "What we did" — green checkmarks.</div><div class="slide-copy">✓ Filed amended returns for 2 prior years → recovered $7,600 ✓ Implemented S-Corp election for current year ✓ Set up mileage tracking and proper equipment depreciation ✓ Cleaned up 3 years of mixed personal/business transactions</div></div></div>
+<div class="slide-row"><div class="slide-num">6</div><div><div class="slide-art">DESIGN: Result numbers — large, green, impactful.</div><div class="slide-copy">Year 1 result: $11,400 saved. $7,600 recovered from prior year amendments + $3,800 in current year tax reduction. KwikLedgers monthly fee: $350. ROI in year 1: 271%.</div></div></div>
+<div class="slide-row"><div class="slide-num">7</div><div><div class="slide-art">DESIGN: Quote — large quotation marks.</div><div class="slide-copy">"I thought I was doing fine with TurboTax. Turns out I was paying thousands more than I had to for years. KwikLedgers paid for itself in the first month." — Marcus T., electrical contractor, Tampa FL.</div></div></div>
+<div class="slide-row"><div class="slide-num">8</div><div><div class="slide-art">DESIGN: CTA — KwikLedgers + orange.</div><div class="slide-copy">"Are you leaving money on the table? Free tax review — link in bio."</div></div></div>
+</div>
+<div class="inner-section"><div class="inner-label">Caption</div>
+<div class="legenda-box">The thing about Marcus's situation that I keep thinking about: he wasn't doing anything wrong.
+
+He was working hard, running a legitimate business, filing his taxes every year. He just didn't know what he didn't know.
+
+The vehicle mileage issue is one I see constantly with contractors. The IRS allows a standard mileage deduction — in 2026 it's 70 cents per mile. If you drive 15,000 miles a year for job sites, estimates, and material pickups, that's $10,500 in deductions. The catch: you need a mileage log. Most contractors don't have one, so they claim nothing. There are apps that run in the background on your phone and track every trip automatically.
+
+The S-Corp piece is more involved, but the math is clear at his income level. The SE tax alone was costing him over $4,000 a year that he had a legal path to avoid.
+
+The amended return piece is worth highlighting separately: the IRS allows you to amend returns going back three years. Which means if you've been missing deductions, you may be able to recover some of that money — not just stop losing it going forward.
+
+📲 Free tax review — we look for exactly this kind of gap. Link in bio.
+
+#Contractor #TradeBusiness #TaxSavings #SmallBusiness #FloridaBusiness #KwikLedgers</div>
+</div></div></div>
+
+<div class="post-block" id="post-s2-5">
+<div class="post-block-header"><div><div style="display:flex;gap:6px;margin-bottom:6px;flex-wrap:wrap;"><span class="badge badge-carr">Carousel</span><span class="badge badge-obj-a">pain · urgency</span></div><div class="post-block-title">The real cost of bad bookkeeping — 5 ways it's hurting your business right now</div><div class="post-block-meta">Jul 11 (Fri) · post 5pm–7pm · 7 slides</div></div></div>
+<div class="post-block-body">
+<div class="inner-section"><div class="inner-label">Copy per slide</div>
+<div class="slide-row"><div class="slide-num">1</div><div><div class="slide-art">DESIGN: Dark bg, cost visual, title in white.</div><div class="slide-copy">"Bad bookkeeping isn't just a headache. It's costing your business money right now. Here are 5 ways."</div></div></div>
+<div class="slide-row"><div class="slide-num">2</div><div><div class="slide-art">DESIGN: Cost #1 — missed deductions icon.</div><div class="slide-copy">Cost #1: Missed deductions. Messy books mean you can't see what's deductible at year-end. The average small business owner with disorganized records misses $5,000–$15,000 in legitimate deductions every year.</div></div></div>
+<div class="slide-row"><div class="slide-num">3</div><div><div class="slide-art">DESIGN: Cost #2 — cash flow blind spot.</div><div class="slide-copy">Cost #2: Cash flow blindness. Without clean, current books, you don't know if you're profitable until it's too late. Most businesses that fail don't run out of revenue — they run out of cash visibility.</div></div></div>
+<div class="slide-row"><div class="slide-num">4</div><div><div class="slide-art">DESIGN: Cost #3 — penalties icon.</div><div class="slide-copy">Cost #3: IRS penalties and late fees. Missing quarterly deadlines, incorrect payroll filings, and late 1099s all generate automatic IRS penalties. Most are avoidable with proper bookkeeping.</div></div></div>
+<div class="slide-row"><div class="slide-num">5</div><div><div class="slide-art">DESIGN: Cost #4 — loan denied icon.</div><div class="slide-copy">Cost #4: Loan rejections. Banks require clean, current financial statements. Messy books = denied credit, delayed financing, missed growth opportunities.</div></div></div>
+<div class="slide-row"><div class="slide-num">6</div><div><div class="slide-art">DESIGN: Cost #5 — owner's time.</div><div class="slide-copy">Cost #5: Your own time. Every hour on bookkeeping is an hour not spent closing deals or growing. At $100–200/hour of your time, DIY bookkeeping is almost never worth it financially.</div></div></div>
+<div class="slide-row"><div class="slide-num">7</div><div><div class="slide-art">DESIGN: CTA — KwikLedgers logo.</div><div class="slide-copy">"Clean books pay for themselves. KwikLedgers takes bookkeeping completely off your plate — link in bio."</div></div></div>
+</div>
+<div class="inner-section"><div class="inner-label">Caption</div>
+<div class="legenda-box">The one on the list that most business owners underestimate: #4, the loan rejection.
+
+When a bank, an SBA lender, or even a vendor extending credit looks at your business, the first thing they ask for is financial statements — P&L and balance sheet, usually for the last two to three years. If your books are messy, outdated, or mixed with personal transactions, you either can't provide them or you provide something that raises more questions than it answers.
+
+This costs businesses real opportunities. A credit line to smooth out cash flow. An SBA loan to buy equipment. A commercial lease that requires financials. These things get denied not because the business isn't creditworthy, but because the documentation doesn't exist to prove it.
+
+Clean books don't just help at tax time. They're the foundation that makes everything else possible — financing, partnerships, selling the business eventually.
+
+The other thing I'd add to #5: it's not just the hours. It's the mental overhead of having an unfinished task sitting in the back of your head. Most business owners who do their own books don't do it once a week. They let it pile up for weeks and then spend a stressful weekend catching up. That pattern has a cost beyond the hours.
+
+📲 Link in bio — let's take it off your plate entirely.
+
+#Bookkeeping #SmallBusiness #CashFlow #TaxTips #BusinessOwner #KwikLedgers</div>
+</div></div></div>
+</div>
+<div class="divider"></div>
+<div id="semana3"><div class="section-title-text">Week 3 — Jul 14 to 18</div>
+
+<div class="post-block" id="post-s3-1">
+<div class="post-block-header"><div><div style="display:flex;gap:6px;margin-bottom:6px;flex-wrap:wrap;"><span class="badge badge-carr">Carousel</span><span class="badge badge-top">Top priority</span><span class="badge badge-obj-s">niche · saves</span></div><div class="post-block-title">Accounting for e-commerce — what Amazon and Shopify sellers need to know</div><div class="post-block-meta">Jul 14 (Mon) · post 5pm–7pm · 7 slides</div></div></div>
+<div class="post-block-body">
+<div class="inner-section"><div class="inner-label">Copy per slide</div>
+<div class="slide-row"><div class="slide-num">1</div><div><div class="slide-art">DESIGN: Dark bg, e-commerce/shopping icon, title in white.</div><div class="slide-copy">"If you sell on Amazon or Shopify, your taxes are more complicated than a regular business. Here's what you need to know."</div></div></div>
+<div class="slide-row"><div class="slide-num">2</div><div><div class="slide-art">DESIGN: Sales tax nexus — map/state visual.</div><div class="slide-copy">Sales tax nexus: If you sell across state lines, you may have tax obligations in multiple states — not just Florida. After South Dakota v. Wayfair, economic nexus rules apply. Most e-commerce sellers are non-compliant without knowing it.</div></div></div>
+<div class="slide-row"><div class="slide-num">3</div><div><div class="slide-art">DESIGN: Inventory tracking — warehouse icon.</div><div class="slide-copy">Inventory accounting: COGS (Cost of Goods Sold) must be tracked accurately. This includes product cost, shipping in, packaging, and platform fees. Most sellers undercount COGS and overpay income tax.</div></div></div>
+<div class="slide-row"><div class="slide-num">4</div><div><div class="slide-art">DESIGN: Platform fees — icons.</div><div class="slide-copy">Platform fees are fully deductible: Amazon referral fees, FBA fees, Shopify subscription, payment processing, advertising. These represent 20–35% of revenue for most sellers — all deductible.</div></div></div>
+<div class="slide-row"><div class="slide-num">5</div><div><div class="slide-art">DESIGN: 1099-K threshold alert.</div><div class="slide-copy">1099-K reporting: In 2026, payment platforms issue a 1099-K if you receive $600+ in transactions. Amazon and Shopify send this to the IRS. Your bookkeeping must match exactly.</div></div></div>
+<div class="slide-row"><div class="slide-num">6</div><div><div class="slide-art">DESIGN: Often missed deductions list.</div><div class="slide-copy">Often missed: home office space for inventory storage, product photography equipment, software tools (inventory management, repricing, design), and your own labor if incorporated correctly.</div></div></div>
+<div class="slide-row"><div class="slide-num">7</div><div><div class="slide-art">DESIGN: CTA — KwikLedgers logo.</div><div class="slide-copy">"E-commerce accounting requires a specialist. KwikLedgers works with Amazon and Shopify sellers — link in bio."</div></div></div>
+</div>
+<div class="inner-section"><div class="inner-label">Caption</div>
+<div class="legenda-box">The sales tax nexus issue in slide 2 deserves more space than a carousel slide can give it.
+
+Before 2018, you only owed sales tax in states where you had a physical presence. Then South Dakota v. Wayfair changed everything. Now states can require you to collect sales tax based purely on revenue or transaction volume — no physical presence needed.
+
+Most states have set the threshold at $100,000 in sales OR 200 transactions per year. Cross that in California, Texas, New York, or any of the 45 states with sales tax — you're technically required to register, collect, and remit.
+
+Amazon FBA makes this more complicated because Amazon stores your inventory in fulfillment centers across the country. Having inventory in a state creates nexus by itself, regardless of your sales volume there.
+
+I'm not saying this to overwhelm you. Most e-commerce sellers at early stages don't have immediate exposure in every state. But as you scale, this becomes a real liability — and voluntary disclosure programs exist to come into compliance without the full penalty stack.
+
+The COGS issue is more immediately costly for most sellers: if you're not accounting for every cost that goes into getting your product sold (not just what you paid for inventory, but packaging, inbound shipping, storage fees), you're inflating your taxable profit.
+
+📲 We work with e-commerce sellers on both of these. Link in bio.
+
+#EcommerceBusiness #AmazonSeller #Shopify #SmallBusiness #TaxTips #KwikLedgers</div>
+</div></div></div>
+
+<div class="post-block" id="post-s3-2">
+<div class="post-block-header"><div><div style="display:flex;gap:6px;margin-bottom:6px;flex-wrap:wrap;"><span class="badge badge-reel">Reel</span><span class="badge badge-obj-a">IRS · fear · reach</span></div><div class="post-block-title">What happens if you miss a quarterly tax payment?</div><div class="post-block-meta">Jul 15 (Tue) · post 11am–12pm · 35–40s</div></div></div>
+<div class="post-block-body">
+<div class="inner-section"><div class="inner-label">Script</div>
+<div class="reel-row"><div class="reel-time">0–3s Hook</div><div><div class="reel-screen">SCREEN: "Missed a quarterly tax payment? Here's what happens next."</div><div class="reel-talk">VO: "A lot of business owners don't realize that missing a quarterly estimated tax deadline doesn't just mean you pay it later — it means the IRS charges you a penalty automatically."</div></div></div>
+<div class="reel-row"><div class="reel-time">3–15s Penalty</div><div><div class="reel-screen">SCREEN: "Underpayment penalty: 8% annually on the amount owed"</div><div class="reel-talk">VO: "The underpayment penalty is currently 8% per year on the amount you should have paid. If you owed $5,000 for the quarter and missed it, that's $400 in penalty — and it compounds each quarter."</div></div></div>
+<div class="reel-row"><div class="reel-time">15–27s Safe harbor</div><div><div class="reel-screen">SCREEN: "How to avoid it: the safe harbor rule"</div><div class="reel-talk">VO: "Pay at least 100% of last year's total tax in 4 equal installments — that's the safe harbor. Even if you make more this year, no penalty as long as you hit that number."</div></div></div>
+<div class="reel-row"><div class="reel-time">27–38s CTA</div><div><div class="reel-screen">SCREEN: "Q3 deadline: September 15"</div><div class="reel-talk">VO: "Q3 is coming up — September 15. Link in bio, KwikLedgers tracks your payments so you never miss."</div></div></div>
+</div>
+<div class="inner-section"><div class="inner-label">Caption</div>
+<div class="legenda-box">The penalty itself isn't the worst part.
+
+The worst part is that a lot of business owners don't find out they missed a quarterly payment until April — when their accountant runs the numbers and the penalty is already calculated for the whole year.
+
+By then it's just damage control. There's nothing to do except pay it.
+
+One thing the Reel couldn't fit: the safe harbor rule has a 110% version. If your adjusted gross income last year was above $150,000, you need to pay 110% of last year's tax (not 100%) to be protected from penalties. This catches higher-earning business owners off guard.
+
+Also worth knowing: you can make quarterly payments any time before the deadline — you don't have to wait until September 14 to make the Q3 payment. Some business owners pay monthly in smaller chunks so there's no large lump sum due at once. IRS Direct Pay handles this fine.
+
+The underlying issue is always the same: without a system that tracks what you've earned and what you owe in real time, quarterly taxes become a guessing game. Guessing games with the IRS are expensive.
+
+📲 We handle quarterly tax tracking for our clients. Link in bio.
+
+#QuarterlyTaxes #IRS #EstimatedTax #SmallBusiness #TaxDeadline #KwikLedgers</div>
+</div></div></div>
+
+<div class="post-block" id="post-s3-4">
+<div class="post-block-header"><div><div style="display:flex;gap:6px;margin-bottom:6px;flex-wrap:wrap;"><span class="badge badge-carr">Carousel</span><span class="badge badge-obj-p">product · trust</span></div><div class="post-block-title">KwikLedgers dashboard — see your business numbers in real time</div><div class="post-block-meta">Jul 17 (Thu) · post 5pm–7pm · 6 slides</div></div></div>
+<div class="post-block-body">
+<div class="inner-section"><div class="inner-label">Copy per slide</div>
+<div class="slide-row"><div class="slide-num">1</div><div><div class="slide-art">DESIGN: Dashboard screenshot or clean mockup.</div><div class="slide-copy">"Most business owners don't know their real numbers. KwikLedgers changes that."</div></div></div>
+<div class="slide-row"><div class="slide-num">2</div><div><div class="slide-art">DESIGN: Bank accounts + balances view.</div><div class="slide-copy">All your bank accounts and balances in one place — updated automatically. No more logging into multiple banks to understand where you stand.</div></div></div>
+<div class="slide-row"><div class="slide-num">3</div><div><div class="slide-art">DESIGN: Income and expenses breakdown.</div><div class="slide-copy">Income and expenses organized by category — automatically. See exactly where your money is coming from and where it's going, without touching a spreadsheet.</div></div></div>
+<div class="slide-row"><div class="slide-num">4</div><div><div class="slide-art">DESIGN: Month-by-month comparison chart.</div><div class="slide-copy">Month-by-month P&L comparisons so you can spot trends before they become problems. Is revenue growing? Are expenses creeping up? You'll know before your accountant does.</div></div></div>
+<div class="slide-row"><div class="slide-num">5</div><div><div class="slide-art">DESIGN: Tax readiness indicator — green checkmark.</div><div class="slide-copy">Always tax-ready. Clean, current books every month — so when tax season comes, there's no scramble, no missing receipts, no surprises.</div></div></div>
+<div class="slide-row"><div class="slide-num">6</div><div><div class="slide-art">DESIGN: CTA — KwikLedgers + orange.</div><div class="slide-copy">"Your accountant. Your data. One platform. Link in bio to get started."</div></div></div>
+</div>
+<div class="inner-section"><div class="inner-label">Caption</div>
+<div class="legenda-box">We built the dashboard because of a pattern we kept seeing.
+
+Business owners would come to us in October or November, stressed, asking some version of the same question: "Am I having a good year?"
+
+That's a question you shouldn't have to ask in October. You should already know.
+
+The problem isn't that they weren't keeping records. Most were. The problem was that the records were always 4–6 weeks behind, scattered across a spreadsheet, a shoebox of receipts, and a bank statement they hadn't looked at since August.
+
+By the time they had a clear picture of where they stood, the window for doing anything about it — adjusting quarterly payments, timing deductions, making retirement contributions — was closing fast.
+
+The dashboard isn't a product feature. It's an answer to that question. You open it on a Tuesday morning and you know: how much came in this month, how it compares to last month, what the expenses look like, and where you'll likely land at year-end. No waiting. No catching up.
+
+Decisions made with current information are just better.
+
+📲 Link in bio to see it in action.
+
+#Bookkeeping #SmallBusiness #AccountingTech #FinancialClarity #BusinessOwner #KwikLedgers</div>
+</div></div></div>
+
+<div class="post-block" id="post-s3-5">
+<div class="post-block-header"><div><div style="display:flex;gap:6px;margin-bottom:6px;flex-wrap:wrap;"><span class="badge badge-img">Image</span><span class="badge badge-obj-p">humanization · trust</span></div><div class="post-block-title">Behind the scenes — the KwikLedgers team</div><div class="post-block-meta">Jul 18 (Fri) · post 2pm–4pm · 1 image</div></div></div>
+<div class="post-block-body">
+<div class="inner-section"><div class="inner-label">Design</div><div class="arte-box">Real team photo — natural, not overly staged. Workspace setting. Light text overlay: <strong>"The people behind your books."</strong> KwikLedgers logo bottom right.</div></div>
+<div class="inner-section"><div class="inner-label">Caption</div>
+<div class="legenda-box">Accounting is one of those industries where you often don't meet your team until something goes wrong.
+
+Most people hire a bookkeeper or accountant, send them files once a year, get a return back, and have no idea who actually touched their numbers or whether anyone was actively paying attention to their business.
+
+We built KwikLedgers differently. Every client has a dedicated point of contact — someone who knows their industry, knows their structure, and reaches out when something looks off. Not just when tax season comes around.
+
+That might sound like a small thing. It isn't. The difference between a bookkeeper who processes transactions and someone who actually understands your business is the difference between compliance and strategy.
+
+A few things about our team: we're based in Florida and work primarily with Florida-based businesses. We specialize in industries that have specific accounting needs — restaurants, contractors, e-commerce, real estate. And we use the KwikLedgers platform so every client has real-time visibility into their own numbers, not just a report they get once a month.
+
+If you've been thinking about making a change — or have never had proper bookkeeping set up — we're happy to start with a conversation.
+
+📲 Link in bio.
+
+#KwikLedgers #SmallBusiness #Accounting #FloridaBusiness #BookkeepingTeam</div>
+</div></div></div>
+</div>
+<div class="divider"></div>
+
+<div id="semana4"><div class="section-title-text">Week 4 — Jul 21 to 25</div>
+
+<div class="post-block" id="post-s4-1">
+<div class="post-block-header"><div><div style="display:flex;gap:6px;margin-bottom:6px;flex-wrap:wrap;"><span class="badge badge-carr">Carousel</span><span class="badge badge-top">Top priority</span><span class="badge badge-obj-s">niche · saves</span></div><div class="post-block-title">Accounting for independent contractors — 1099 vs W-2 and what it means for your taxes</div><div class="post-block-meta">Jul 21 (Mon) · post 5pm–7pm · 7 slides</div></div></div>
+<div class="post-block-body">
+<div class="inner-section"><div class="inner-label">Copy per slide</div>
+<div class="slide-row"><div class="slide-num">1</div><div><div class="slide-art">DESIGN: Dark bg, contractor/tools icon.</div><div class="slide-copy">"1099 vs W-2 — the tax difference is bigger than most contractors realize."</div></div></div>
+<div class="slide-row"><div class="slide-num">2</div><div><div class="slide-art">DESIGN: W-2 vs 1099 comparison split.</div><div class="slide-copy">W-2 employee: employer pays half SE taxes (7.65%). 1099 contractor: YOU pay both halves (15.3%). On $80,000 net income, that's $6,120 more in taxes than a W-2 employee pays.</div></div></div>
+<div class="slide-row"><div class="slide-num">3</div><div><div class="slide-art">DESIGN: "The advantage: deductions" — positive tone.</div><div class="slide-copy">The upside: as a 1099 contractor, you deduct business expenses that W-2 employees can't. Tools, equipment, vehicle, home office, health insurance, professional development. These can offset much of the SE tax — if you track them.</div></div></div>
+<div class="slide-row"><div class="slide-num">4</div><div><div class="slide-art">DESIGN: Quarterly taxes reminder.</div><div class="slide-copy">No employer withholding = you pay quarterly. Q3 → September 15. Q4 → January 15. Miss them and the IRS charges underpayment penalties automatically.</div></div></div>
+<div class="slide-row"><div class="slide-num">5</div><div><div class="slide-art">DESIGN: S-Corp option for high earners.</div><div class="slide-copy">If you consistently net $60,000+ as a contractor, forming an LLC with S-Corp election could save $5,000–$12,000/year in SE tax. The structure pays for itself quickly at that income level.</div></div></div>
+<div class="slide-row"><div class="slide-num">6</div><div><div class="slide-art">DESIGN: "What most contractors miss" — checklist.</div><div class="slide-copy">Most missed deductions: ✓ Vehicle mileage (every job drive) ✓ Tools and equipment (Section 179) ✓ Home office ✓ Professional licenses and certifications ✓ Phone and internet (business portion)</div></div></div>
+<div class="slide-row"><div class="slide-num">7</div><div><div class="slide-art">DESIGN: CTA — KwikLedgers.</div><div class="slide-copy">"We specialize in contractor accounting. Free consultation — link in bio."</div></div></div>
+</div>
+<div class="inner-section"><div class="inner-label">Caption</div>
+<div class="legenda-box">Something that doesn't come up enough in the 1099 conversation: the self-employment tax is calculated on net profit, not gross revenue.
+
+That distinction matters a lot.
+
+If your gross revenue is $120,000 but you have $40,000 in legitimate business deductions, your SE tax is calculated on $80,000 — not $120,000. The difference: roughly $6,000 in SE tax you don't owe.
+
+Most 1099 workers who've never worked with a bookkeeper are tracking almost none of their deductions. Not because they're disorganized, but because nobody walked them through what counts. Tool purchases above $2,500 can be fully expensed in the year of purchase under Section 179. A work truck — fully deductible. Professional liability insurance — deductible. Continuing education directly related to your trade — deductible.
+
+The mileage one is worth repeating: at 70 cents per mile, a contractor driving 20,000 miles a year for job sites has a $14,000 deduction sitting in their phone's GPS history. You just need an app to log it.
+
+The math on all of this is simple. The execution is what most people need help with.
+
+📲 We set up systems for 1099 contractors to capture every deduction. Link in bio.
+
+#IndependentContractor #1099 #SelfEmployed #TaxTips #SmallBusiness #KwikLedgers</div>
+</div></div></div>
+
+<div class="post-block" id="post-s4-2">
+<div class="post-block-header"><div><div style="display:flex;gap:6px;margin-bottom:6px;flex-wrap:wrap;"><span class="badge badge-reel">Reel</span><span class="badge badge-obj-a">reach · pain</span></div><div class="post-block-title">The question your accountant should ask every quarter — but probably doesn't</div><div class="post-block-meta">Jul 22 (Tue) · post 11am–12pm · 35–45s</div></div></div>
+<div class="post-block-body">
+<div class="inner-section"><div class="inner-label">Script</div>
+<div class="reel-row"><div class="reel-time">0–3s Hook</div><div><div class="reel-screen">SCREEN: "The question your accountant should ask every quarter"</div><div class="reel-talk">VO: "Most accountants only call you in April. By the time they look at your numbers, it's too late to do anything about them."</div></div></div>
+<div class="reel-row"><div class="reel-time">3–20s Question</div><div><div class="reel-screen">SCREEN: "'Are you on track — and what can we do NOW to reduce your tax bill?'"</div><div class="reel-talk">VO: "That's the question a proactive accountant asks every quarter. Not 'how much did you make last year?' — that's backward-looking. The question that helps your business is: where are you now, and what can we still change before the year ends?"</div></div></div>
+<div class="reel-row"><div class="reel-time">20–33s Impact</div><div><div class="reel-screen">SCREEN: "Decisions made in July save taxes in April"</div><div class="reel-talk">VO: "Accelerating deductions, maximizing retirement contributions, timing equipment purchases — these are Q3 decisions that directly impact your April tax bill. By March, those options are gone."</div></div></div>
+<div class="reel-row"><div class="reel-time">33–43s CTA</div><div><div class="reel-screen">SCREEN: "That's the difference between compliance and strategy."</div><div class="reel-talk">VO: "That's what KwikLedgers does — year-round, not just at tax time. Link in bio."</div></div></div>
+</div>
+<div class="inner-section"><div class="inner-label">Caption</div>
+<div class="legenda-box">The framing I use with clients: your accountant should be having a Q3 conversation with you, not a Q1 conversation about Q4.
+
+By the time you're sitting across from someone in February reviewing last year, the game is over. You're just calculating damage.
+
+The businesses that consistently pay less in taxes — legally, within the rules — aren't doing anything exotic. They're just making decisions earlier in the year, when there's still time to act on them.
+
+A few specific examples of what a Q3 conversation actually looks like:
+
+If your profit is running higher than last year, your Q3 quarterly payment should probably be adjusted upward — or you'll owe a larger bill in April and potentially a penalty.
+
+If you've been thinking about buying equipment, and you can get it placed in service before December 31, Section 179 lets you deduct the full cost this year rather than depreciating it over several years.
+
+If you haven't maxed your Solo 401k contribution, you have until December 31 to make the election (even though you have until tax filing to make the actual contribution).
+
+None of this is complicated. It just requires someone to be paying attention.
+
+📲 That's what we do at KwikLedgers — year-round, not just at tax time. Link in bio.
+
+#TaxStrategy #SmallBusiness #Accounting #BusinessOwner #TaxPlanning #KwikLedgers</div>
+</div></div></div>
+
+<div class="post-block" id="post-s4-4">
+<div class="post-block-header"><div><div style="display:flex;gap:6px;margin-bottom:6px;flex-wrap:wrap;"><span class="badge badge-carr">Carousel</span><span class="badge badge-top">Top priority</span><span class="badge badge-obj-c">social proof · conversion</span></div><div class="post-block-title">Case: Florida e-commerce business stopped losing $8K/year in missed deductions</div><div class="post-block-meta">Jul 24 (Thu) · post 5pm–7pm · 7 slides · fictional realistic profile</div></div></div>
+<div class="post-block-body">
+<div class="inner-section"><div class="alert alert-info">Fictional profile: Jennifer R., 36, Shopify home goods store, Orlando FL. Replace with real client when available.</div>
+<div class="inner-label">Copy per slide</div>
+<div class="slide-row"><div class="slide-num">1</div><div><div class="slide-art">DESIGN: Impact number in green, dark bg.</div><div class="slide-copy">"She was losing $8,000 every year in missed deductions — without knowing it."</div></div></div>
+<div class="slide-row"><div class="slide-num">2</div><div><div class="slide-art">DESIGN: Client profile — icon, clean layout.</div><div class="slide-copy">Jennifer runs a Shopify home goods store in Orlando. 4 years in business, $220,000/year in revenue. Had a basic bookkeeper who did data entry only — no tax strategy, no proactive advice.</div></div></div>
+<div class="slide-row"><div class="slide-num">3</div><div><div class="slide-art">DESIGN: "What was missing" — amber alert.</div><div class="slide-copy">Platform fees not categorized correctly. Inventory storage costs partially untracked. No home office deduction claimed. Sales tax nexus in 2 additional states — unaddressed. No Section 179 on equipment purchases.</div></div></div>
+<div class="slide-row"><div class="slide-num">4</div><div><div class="slide-art">DESIGN: KwikLedgers findings — line items.</div><div class="slide-copy">$3,200/year in platform fee deductions not captured. $2,400/year in storage and packaging costs untracked. $1,600/year home office deduction never filed. $800 in equipment depreciation missed. Total: $8,000/year.</div></div></div>
+<div class="slide-row"><div class="slide-num">5</div><div><div class="slide-art">DESIGN: "What we did" — green checkmarks.</div><div class="slide-copy">✓ Reconstructed 2 prior years of clean books ✓ Filed amended returns → recovered $4,800 ✓ Implemented proper e-commerce expense tracking ✓ Addressed multi-state sales tax compliance ✓ Set up quarterly tax payments correctly</div></div></div>
+<div class="slide-row"><div class="slide-num">6</div><div><div class="slide-art">DESIGN: Results — large green numbers.</div><div class="slide-copy">$4,800 recovered from prior year amendments. $8,000/year in ongoing annual tax savings. KwikLedgers monthly fee: $280. First-year ROI: 286%.</div></div></div>
+<div class="slide-row"><div class="slide-num">7</div><div><div class="slide-art">DESIGN: CTA — KwikLedgers.</div><div class="slide-copy">"If you sell online, you might have the same gaps. Free review — link in bio."</div></div></div>
+</div>
+<div class="inner-section"><div class="inner-label">Caption</div>
+<div class="legenda-box">The thing about Jennifer's situation that I want to be direct about: her previous bookkeeper wasn't doing anything wrong by most standard definitions.
+
+The books were accurate. Transactions were categorized. Reports were available. The service she was paying for was being delivered.
+
+What was missing was someone whose job it was to look at those transactions and ask "is there something here we're not capturing?" That's a different kind of work — it requires knowing e-commerce accounting specifically, knowing what platform fees are deductible (and how to categorize them), knowing that Shopify sellers often have home office exposure, knowing that packaging materials are COGS.
+
+The $3,200 in platform fees is a good example. Shopify charges a monthly subscription, transaction fees, and payment processing fees. Sellers running apps on their store have additional fees. These can easily total $3,000–$5,000 a year for a store doing $220K in revenue — and they often end up miscategorized or missed entirely because the bookkeeper isn't looking at the Shopify payout reports line by line.
+
+The amended return piece is worth noting: we were able to go back two years and recover taxes Jennifer had already overpaid. That $4,800 wasn't a projection — it was money she'd already sent to the IRS that came back.
+
+📲 Free review for e-commerce businesses — link in bio.
+
+#EcommerceTax #ShopifySeller #OnlineBusiness #TaxSavings #Bookkeeping #KwikLedgers</div>
+</div></div></div>
+
+<div class="post-block" id="post-s4-5">
+<div class="post-block-header"><div><div style="display:flex;gap:6px;margin-bottom:6px;flex-wrap:wrap;"><span class="badge badge-carr">Carousel</span><span class="badge badge-obj-a">urgency · saves</span></div><div class="post-block-title">Year-end prep starts now — 5 things to do in Q3 to avoid a painful December</div><div class="post-block-meta">Jul 25 (Fri) · post 5pm–7pm · 7 slides</div></div></div>
+<div class="post-block-body">
+<div class="inner-section"><div class="inner-label">Copy per slide</div>
+<div class="slide-row"><div class="slide-num">1</div><div><div class="slide-art">DESIGN: Calendar visual Q3 → December.</div><div class="slide-copy">"December is 5 months away. The decisions you make in Q3 determine how painful — or painless — your year-end will be."</div></div></div>
+<div class="slide-row"><div class="slide-num">2</div><div><div class="slide-art">DESIGN: Action #1 — P&L review.</div><div class="slide-copy">#1 — Review your year-to-date P&L now. Profitable? Expenses on track? Surprises in December are avoidable if you look in July. Your bookkeeper should be giving you this every month.</div></div></div>
+<div class="slide-row"><div class="slide-num">3</div><div><div class="slide-art">DESIGN: Action #2 — retirement piggy bank.</div><div class="slide-copy">#2 — Maximize retirement contributions before year-end. SEP-IRA and Solo 401k contributions reduce taxable income dollar for dollar. Solo 401k elections must be made before December 31.</div></div></div>
+<div class="slide-row"><div class="slide-num">4</div><div><div class="slide-art">DESIGN: Action #3 — equipment/machinery icon.</div><div class="slide-copy">#3 — Plan major equipment purchases for Q4. Under Section 179, equipment purchased and placed in service before December 31 can be fully expensed in 2026. The timing of that purchase matters.</div></div></div>
+<div class="slide-row"><div class="slide-num">5</div><div><div class="slide-art">DESIGN: Action #4 — document/W-9 icon.</div><div class="slide-copy">#4 — Collect W-9s from all contractors now. If you've paid any contractor $600+ in 2026, you'll need to issue a 1099-NEC by January 31, 2027. Chasing down W-9s in January is avoidable.</div></div></div>
+<div class="slide-row"><div class="slide-num">6</div><div><div class="slide-art">DESIGN: Action #5 — calendar/clock.</div><div class="slide-copy">#5 — Make your Q3 estimated tax payment. September 15. Set a reminder now. Missing it triggers an automatic underpayment penalty.</div></div></div>
+<div class="slide-row"><div class="slide-num">7</div><div><div class="slide-art">DESIGN: CTA — KwikLedgers.</div><div class="slide-copy">"We handle all of this for you year-round. Link in bio — KwikLedgers."</div></div></div>
+</div>
+<div class="inner-section"><div class="inner-label">Caption</div>
+<div class="legenda-box">July is genuinely one of the most useful months to think about year-end taxes. Here's why.
+
+You're past the midpoint of the year, so you have enough data to project where you'll land in December. But you still have 5 months of runway to actually do something about it. That window closes fast.
+
+A detail on #2 worth adding: there are two different deadlines for Solo 401k, and a lot of people conflate them. The election — the decision to set up the plan and designate your contribution for the year — must happen by December 31. The actual contribution can be made up until your tax filing deadline (including extensions), which for sole proprietors is typically October. So you can decide in December and fund it in October of next year. But if you don't make the election by December 31, you lose the option entirely for that tax year.
+
+On #4, the W-9 situation: the IRS penalty for late 1099s starts at $60 per form and goes up based on how late they are. If you paid 10 contractors $600+ this year, that's potentially $600 in penalties just for administrative delay. Collecting W-9s now costs nothing and takes five minutes per contractor.
+
+On #1: if your YTD P&L shows you're running significantly more profitable than last year, your quarterly payments may be underfunded. Better to know that now than in February.
+
+📲 Link in bio — we help business owners navigate exactly this.
+
+#YearEndTax #TaxPlanning #SmallBusiness #BusinessOwner #Q3 #KwikLedgers</div>
+</div></div></div>
+</div>
+<div class="divider"></div>
+
+<div id="semana5"><div class="section-title-text">Week 5 — Jul 28 to 30</div>
+
+<div class="post-block" id="post-s5-1">
+<div class="post-block-header"><div><div style="display:flex;gap:6px;margin-bottom:6px;flex-wrap:wrap;"><span class="badge badge-carr">Carousel</span><span class="badge badge-obj-p">community · engagement</span></div><div class="post-block-title">5 questions we got asked most in July — answered</div><div class="post-block-meta">Jul 28 (Mon) · post 5pm–7pm · 7 slides</div></div></div>
+<div class="post-block-body">
+<div class="inner-section"><div class="alert alert-warn">Update with real questions received in July comments and DMs before publishing.</div>
+<div class="inner-label">Copy per slide</div>
+<div class="slide-row"><div class="slide-num">1</div><div><div class="slide-art">DESIGN: Community visual — speech bubbles.</div><div class="slide-copy">"You asked. We answer. The 5 most common questions we got in July — with real answers."</div></div></div>
+<div class="slide-row"><div class="slide-num">2</div><div><div class="slide-art">DESIGN: Q&A format — Q in blue, A in white.</div><div class="slide-copy">Q: "Do I really need a separate business bank account?" A: Yes. Always. Mixing personal and business is the #1 audit trigger AND makes it impossible to track deductions. Open a dedicated business account — it takes 15 minutes.</div></div></div>
+<div class="slide-row"><div class="slide-num">3</div><div><div class="slide-art">DESIGN: Q&A — business lunch.</div><div class="slide-copy">Q: "Can I write off my lunch if I talk about work?" A: Meals are 50% deductible if there's a genuine business purpose and you document it. Keep the receipt and note who you met and why.</div></div></div>
+<div class="slide-row"><div class="slide-num">4</div><div><div class="slide-art">DESIGN: Q&A — home office.</div><div class="slide-copy">Q: "What qualifies as a home office deduction?" A: A space used regularly and exclusively for business. Doesn't need a separate room — a dedicated area works. Deduct a percentage of rent/mortgage, utilities, and internet based on square footage used.</div></div></div>
+<div class="slide-row"><div class="slide-num">5</div><div><div class="slide-art">DESIGN: Q&A — when to hire accountant.</div><div class="slide-copy">Q: "When should I stop doing my own taxes?" A: When your business nets more than $50,000/year, has employees, has multiple revenue streams, or when your time on taxes costs more than an accountant. Most owners wait too long.</div></div></div>
+<div class="slide-row"><div class="slide-num">6</div><div><div class="slide-art">DESIGN: Q&A — payroll question.</div><div class="slide-copy">Q: "Do I need payroll if it's just me?" A: S-Corp election: yes — you must pay yourself a reasonable salary through payroll. Single-member LLC (default): no — you take an owner's draw.</div></div></div>
+<div class="slide-row"><div class="slide-num">7</div><div><div class="slide-art">DESIGN: Engagement CTA.</div><div class="slide-copy">"Have another question? Drop it in the comments — we read and respond to every one." + KwikLedgers logo.</div></div></div>
+</div>
+<div class="inner-section"><div class="inner-label">Caption</div>
+<div class="legenda-box">Every question in this carousel came directly from our DMs or comments over the past few weeks.
+
+A few things that came up in the thread that didn't fit in the slides:
+
+On business meals: the 50% rule applies to meals where there's a genuine business discussion. "Working lunches" with employees are also 50% deductible. Office snacks and meals provided to the team on-site are generally 50% as well. Meals at conferences or while traveling for business follow the same rule. What isn't deductible: taking a client out for a purely social dinner and calling it business.
+
+On the home office: "exclusive use" is the part people get wrong most often. If the space doubles as your guest bedroom or your kids do homework there, it doesn't qualify. But if you have a desk in a corner of a room that you use only for work — and you can document the square footage — it qualifies. You don't need to own the space. Renters can claim it too.
+
+On DIY taxes: the $50K number is a guideline, not a rule. The real trigger is complexity — employees, multiple revenue streams, significant deductions, self-employment tax planning. Complexity is where mistakes become expensive.
+
+Drop your question below — we read and respond to every comment.
+
+📲 Link in bio for a free consultation.
+
+#TaxFAQ #SmallBusiness #Bookkeeping #TaxTips #BusinessOwner #KwikLedgers</div>
+</div></div></div>
+
+<div class="post-block" id="post-s5-2">
+<div class="post-block-header"><div><div style="display:flex;gap:6px;margin-bottom:6px;flex-wrap:wrap;"><span class="badge badge-reel">Reel</span><span class="badge badge-obj-a">IRS · deadline · urgency</span></div><div class="post-block-title">September 15 is coming — are you ready for Q3 estimated taxes?</div><div class="post-block-meta">Jul 29 (Tue) · post 11am–12pm · 30–40s</div></div></div>
+<div class="post-block-body">
+<div class="inner-section"><div class="inner-label">Script</div>
+<div class="reel-row"><div class="reel-time">0–3s Hook</div><div><div class="reel-screen">SCREEN: "September 15 — are you ready?"</div><div class="reel-talk">VO: "The Q3 estimated tax deadline is September 15. Less than 7 weeks away — and if you're not ready, the IRS charges a penalty automatically."</div></div></div>
+<div class="reel-row"><div class="reel-time">3–18s Who</div><div><div class="reel-screen">SCREEN: "Who pays: self-employed, LLC owners, freelancers, contractors"</div><div class="reel-talk">VO: "If you're self-employed or receive 1099 income and expect to owe $1,000+ this year — you need to make this payment. Missing it triggers an underpayment penalty, currently 8% annually."</div></div></div>
+<div class="reel-row"><div class="reel-time">18–30s How</div><div><div class="reel-screen">SCREEN: "How to pay: IRS Direct Pay — irs.gov — free, instant"</div><div class="reel-talk">VO: "Go to IRS Direct Pay at irs.gov. It's free, instant, and you get confirmation immediately. Not sure how much? Pay 25% of last year's total tax — safe harbor, no penalty."</div></div></div>
+<div class="reel-row"><div class="reel-time">30–38s CTA</div><div><div class="reel-screen">SCREEN: "Set the reminder. September 15."</div><div class="reel-talk">VO: "Set a calendar reminder right now. Link in bio — KwikLedgers tracks your quarterly payments automatically."</div></div></div>
+</div>
+<div class="inner-section"><div class="inner-label">Caption</div>
+<div class="legenda-box">If you set one calendar reminder from watching this, make it September 14.
+
+Not the 15th — the day before. Because IRS Direct Pay cuts off same-day payments at midnight Eastern, and processing can take until the next business day if you're using a bank transfer. Paying on the 14th gives you a buffer.
+
+A few other things worth knowing before September 15:
+
+If you've already made Q1 and Q2 payments this year, your Q3 payment only needs to cover Q3 — you don't have to recalculate the whole year. The safe harbor math is simple: take your total tax from last year's return, divide by 4, and that's each quarterly payment. If you already paid two installments correctly, just make the third one.
+
+If you had a big month in July or August — a large contract, a product launch, a good quarter — your actual Q3 tax liability may be higher than the safe harbor amount. Paying more than the minimum means a smaller bill in April. Some business owners intentionally overpay quarterly and use the April refund as a savings mechanism.
+
+And if you missed Q1 or Q2 this year, don't skip Q3. Each quarter is calculated separately. Catching up on Q3 reduces the total penalty — you can't undo the earlier ones, but you can stop adding to them.
+
+📲 We handle all of this for our clients. Link in bio.
+
+#QuarterlyTaxes #September15 #EstimatedTax #IRS #SelfEmployed #KwikLedgers</div>
+</div></div></div>
+
+<div class="post-block" id="post-s5-3">
+<div class="post-block-header"><div><div style="display:flex;gap:6px;margin-bottom:6px;flex-wrap:wrap;"><span class="badge badge-img">Image</span><span class="badge badge-top">Top priority</span><span class="badge badge-obj-c">conversion · CTA</span></div><div class="post-block-title">Clean books. Lower taxes. More time to grow.</div><div class="post-block-meta">Jul 30 (Wed) · post 2pm–4pm · 1 image · month close</div></div></div>
+<div class="post-block-body">
+<div class="inner-section"><div class="inner-label">Design</div>
+<div class="arte-box">Clean white background. Three lines of large centered text: <strong>"Clean books."</strong> / <strong>"Lower taxes."</strong> / <strong>"More time to grow."</strong> Smaller line below: "That's KwikLedgers." KwikLedgers logo + orange CTA "Link in bio".</div>
+</div>
+<div class="inner-section"><div class="inner-label">Caption</div>
+<div class="legenda-box">July was a big content month for us — deductions, IRS deadlines, contractor taxes, case studies, FAQs.
+
+If you've been following along and bookmarking posts, you're already ahead of most small business owners. Most people never think about taxes until April. You're thinking about them in July.
+
+But information alone doesn't lower your tax bill. What lowers your tax bill is execution — actually setting up the mileage tracker, actually opening the business bank account, actually talking to someone about the S-Corp question before December 31.
+
+The gap between knowing what to do and doing it is where most of the money gets lost.
+
+If there's one thing you take from this month: don't let August become September without at least one of these things in place. Pick the one that's been sitting on your mental to-do list the longest and address it this week.
+
+If you want help figuring out where to start — that's exactly what the free consultation is for. No commitment, no sales pressure. Just a conversation about where your business stands and what the highest-leverage move is right now.
+
+📲 Link in bio.
+
+#SmallBusiness #Bookkeeping #TaxStrategy #FloridaBusiness #BusinessOwner #KwikLedgers</div>
+</div></div></div>
+</div>
+<div class="divider"></div>
+
+<div id="strategy">
+<div class="section-title-text">Publishing strategy</div>
+<div class="alert alert-danger"><strong>Recovery protocol (Jun 30 – Jul 13):</strong> Post every single day. No exceptions. This is the non-negotiable foundation — without consistent daily activity, the algorithm will not recover distribution.</div>
+<div class="alert alert-success"><strong>Posting times:</strong> Reels → Mon/Tue/Thu, 11am–12pm ET · Carousels → Mon/Wed/Thu, 5pm–7pm ET · Images → Fri, 2pm–4pm ET</div>
+<div class="alert alert-info"><strong>Caption rule:</strong> Every caption starts with the problem, the cost, or the consequence — never with "At KwikLedgers...". Lead with the client's pain, not your name. Posts that open with the brand name consistently underperform.</div>
+<div class="tips-grid">
+  <div class="tip-card"><div class="tip-title">Reel structure</div><div class="tip-body">0–3s: hook (cost or IRS consequence)<br>3–20s: fast development<br>20–38s: practical solution<br>38–48s: direct CTA</div></div>
+  <div class="tip-card"><div class="tip-title">Carousel structure</div><div class="tip-body">Slide 1: promise or problem<br>Slides 2–6: data + development<br>Slide 7: visual summary<br>Slide 8: clear action CTA</div></div>
+  <div class="tip-card"><div class="tip-title">CTAs that convert</div><div class="tip-body">"Save this" → saves<br>"Send to a business owner who needs this" → shares<br>"Drop your question below" → engagement<br>"Link in bio" → conversion</div></div>
+  <div class="tip-card"><div class="tip-title">Topics to avoid</div><div class="tip-body">Generic "more than compliance" branding<br>Motivational posts without data<br>Seasonal posts without a tax angle<br>Any post any accounting firm could write</div></div>
+</div>
+</div>
+
+<div style="margin-top:3rem;padding:1.5rem;background:white;border:1px solid var(--border);border-radius:var(--radius-lg);text-align:center;">
+  <div style="font-size:13px;color:var(--gray-400);margin-bottom:4px;">Produced by KwikLedgers · Head of Content &amp; Growth Strategy</div>
+  <div style="font-size:12px;color:var(--gray-400);">@kwikledgers · Editorial calendar July 2026 · 20 posts · 5 weeks · Recovery plan</div>
+</div>
+</div>
+
+<script>
+const sections=['semana1','semana2','semana3','semana4','semana5','strategy','calendario','recovery'];
+const navBtns=document.querySelectorAll('.nav-btn');
+const observer=new IntersectionObserver((e)=>{e.forEach(en=>{if(en.isIntersecting){navBtns.forEach(b=>b.classList.remove('active'));const m=document.querySelector(`.nav-btn[href="#${en.target.id}"]`);if(m)m.classList.add('active');}});},{threshold:0.2});
+sections.forEach(id=>{const el=document.getElementById(id);if(el)observer.observe(el);});
+</script>
+</body>
+</html>
